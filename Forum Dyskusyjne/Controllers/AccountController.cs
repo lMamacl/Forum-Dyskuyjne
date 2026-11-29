@@ -14,7 +14,7 @@ public class AccountController : Controller
     private readonly ForumDbContext _context;
     private readonly PasswordHasher<User> _passwordHasher;
 
-    public AccountController(ForumDbContext context, IConfiguration configuration)
+    public AccountController(ForumDbContext context)
     {
         _context = context;
         _passwordHasher = new PasswordHasher<User>();
