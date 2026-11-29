@@ -126,13 +126,12 @@ public class ForumController : Controller
             return NotFound("Podane forum nie istnieje.");
         }
         // 2. Mapowanie ViewModelu na encję bazodanową
-        // (Na Termin 1 ustawiamy tymczasowego autora, w Terminie 2 pobierzemy go z sesji usera)
         var thread = new Models.ForumThread
         {
             ForumId = model.ForumId,
             Title = model.Title,
             Content = model.Content,
-            AuthorUsername = User.Identity?.IsAuthenticated == true ? User.Identity.Name! : "JanKowalski",
+            AuthorUsername = User.Identity?.Name ?? string.Empty,
             CreatedAt = DateTime.UtcNow
         };
         // 3. Zapis do bazy danych przez EF Core
@@ -154,6 +153,11 @@ public class ForumController : Controller
         {
             TempData["PostError"] = "Odpowiedź musi mieć od 3 do 2000 znaków.";
             return RedirectToAction(nameof(Thread), new { id = model.ThreadId });
+        }
+        
+        if (!await _context.Threads.AnyAsync(t => t.Id == model.ThreadId))
+        {
+            return NotFound("Wątek nie istnieje.");
         }
         var post = new Models.ForumPost
         {
