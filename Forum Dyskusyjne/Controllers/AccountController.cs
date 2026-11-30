@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Forum_Dyskusyjne.Controllers;
 
@@ -134,4 +135,19 @@ public class AccountController : Controller
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
         return RedirectToAction("Index", "Home");
     }
+
+    // ================================================================
+
+    [Authorize]
+    [HttpGet]
+    public IActionResult Profile()
+    {
+        ViewData["Title"] = "Profil użytkownika";
+        ViewData["FeatureName"] = $"Profil: {User.Identity?.Name}";
+        ViewData["Description"] = "Tutaj pojawią się szczegółowe dane konta, liczba wątków i postów oraz ustawienia użytkownika.";
+        ViewData["TargetStage"] = "Termin 2";
+
+        return View("ComingSoon");
+    }
+    // ================================================================
 }
